@@ -42,4 +42,4 @@ Compare the [dimensioned studio drawing](example/courtyard-studio.svg) with its 
 
 ### Build and revise
 
-Use `python3 scripts/build_viewer.py my-plan.json --check` to locate invalid fields. Use `--out /path/to/viewer` in place of `--check` to create the viewer. Rebuilding into the same generated viewer replaces its editable `plan.json` when its template assets match. If the output contains custom scripts or extra files, build into a new directory or validate the edits in the existing `plan.json`. Serve the generated directory with a local HTTP server so the browser can load ES modules and the JSON file.
+Use `python3 scripts/build_viewer.py my-plan.json --check` to locate invalid fields. Use `--html "My Floor Plan.html"` to create a file that opens directly in a browser. Use `--out /path/to/viewer` to create a directory for static hosting. Rebuilding into the same generated directory replaces its editable `plan.json` when its template assets match. If the output contains custom scripts or extra files, build into a new directory or validate the edits in the existing `plan.json`.

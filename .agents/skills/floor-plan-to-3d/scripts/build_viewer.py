@@ -271,6 +271,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="validate without writing any files")
     mode.add_argument("--out", type=Path, help="destination for the editable static viewer")
+    mode.add_argument("--html", type=Path, help="self-contained HTML file to open directly in a browser")
     args = parser.parse_args()
     try:
         with args.plan.open(encoding="utf-8-sig") as file:
@@ -281,6 +282,11 @@ def main():
                     "already in the output viewer; use --check or build into a different directory")
             build(plan, args.out)
             print(f"Viewer written to {args.out.resolve()}")
+        elif args.html:
+            from standalone import write_viewer_html
+            require(args.plan.resolve() != args.html.resolve(), str(args.html), "choose a file separate from the editable plan")
+            write_viewer_html(TEMPLATE, plan, args.html)
+            print(f"Viewer ready to open: {args.html.resolve()}")
         else:
             print(f'Valid: {len(plan["rooms"])} room(s), {len(plan["walls"])} wall(s).')
     except (OSError, ValueError, OverflowError, RecursionError) as exc:

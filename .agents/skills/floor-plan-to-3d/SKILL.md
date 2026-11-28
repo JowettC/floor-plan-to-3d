@@ -5,7 +5,7 @@ description: Build or revise an editable, walkable 3D home model from a user's f
 
 # Floor plan to 3D
 
-Deliver a working viewer and the editable plan that drives it. Use the supplied drawing as the source for this home. Start with a plain architectural shell unless the request includes furnishing or finishes. When revising an existing viewer, preserve its controls and data format where practical.
+Deliver a model the user can open directly and retain the editable plan for later revisions. Start with the supplied drawing and a plain architectural shell unless the request includes furnishings or finishes. Perform tracing, builds, and checks yourself. Give the person a link or a double-clickable file. When revising an existing viewer, preserve its controls and data format where practical.
 
 ## Read and trace the source
 
@@ -23,17 +23,20 @@ python3 /path/to/floor-plan-to-3d/scripts/scale_points.py points.json --origin 1
 
 ## Build the model
 
-For a new single-level MVP, the bundled static viewer renders room polygons, wall thicknesses, openings and optional furniture volumes. Read [the plan format](references/plan-format.md) when writing its input. Put a metric plan JSON in the user's workspace. Keep the reference drawing there separately when needed for revision. The generated site only needs the geometry and any notes appropriate to that user.
+For a single-level model, the bundled viewer renders room polygons, wall thicknesses, openings and optional furniture volumes. Read [the plan format](references/plan-format.md) when writing its input. In the downloaded starter, keep the editable trace in `local/plan.json`. Keep the reference drawing separate from the files you deliver or publish.
 
-Run the builder using its path inside this skill, passing your plan and the desired viewer directory:
+For a downloadable model, run the builder in the user's project. Replace the tool path with the actual installed skill path.
 
 ```sh
-python3 /path/to/floor-plan-to-3d/scripts/build_viewer.py plan.json --check
-python3 /path/to/floor-plan-to-3d/scripts/build_viewer.py plan.json --out viewer
-python3 -m http.server --bind 127.0.0.1 --directory viewer 8000
+python3 /path/to/floor-plan-to-3d/scripts/build_viewer.py local/plan.json --check
+python3 /path/to/floor-plan-to-3d/scripts/build_viewer.py local/plan.json --html "My Floor Plan.html"
 ```
 
-Use an available port and open the local preview through the environment's supported preview mechanism. The viewer bundles its 3D library. In a project that already has a renderer, reuse the calibrated geometry and integrate it there. For multi-level plans, keep each level's geometry and elevation distinct; supply separate level views or extend the renderer if the request needs continuous stairs.
+The result includes its scripts, 3D library, styles, and plan. Test it by opening the file directly. If Python is unavailable, copy `Example.html` from the downloaded project to `My Floor Plan.html` using the tools available to you. Replace only the JSON content of `<script type="application/json" id="floor-plan-data">` with the actual trace, matching the element by its ID. Encode literal less-than signs in JSON strings as `\u003c`. Verify the file shows the new rooms and measurements. Keep the example available for subsequent models.
+
+When the user asks for a website or a hosted link, use ChatGPT Sites if the connected environment supports it. Use its publishing workflow for a static site. For example, run the same builder with `--out dist` in a dedicated site project, or copy the finished single-file model to `dist/index.html`. Package only the site files and required hosting metadata. Use the initial private audience on creation and preserve the audience when revising an existing Site unless the user asks to change it. Return the actual site URL and deployment status. For a conditional request (“if I have Sites”), deliver the double-clickable HTML if the account lacks access. If a publication attempt fails, distinguish the failed deployment from an account entitlement and give the user the working file.
+
+In a project that already has a renderer, integrate the calibrated geometry there. For multi-level plans, keep each level's geometry and elevation distinct and supply separate level views or extend the renderer if the request needs continuous stairs.
 
 For a renovation pass, keep the traced shell as the baseline. Put proposed wall changes and finish schemes in named variants. Size furniture from product specifications or mark it as a proxy. If the user requests realistic fixtures or furniture, replace simple volumes with properly dimensioned geometry, check the side the sink, WC and shower face, and distinguish finishes supplied with the home from proposed finishes.
 
@@ -41,4 +44,4 @@ For a renovation pass, keep the traced shell as the baseline. Put proposed wall 
 
 1. Compare a top view with the drawing. Follow the outside wall faces through the corners and recesses to catch gaps at joints. Check the main dimensions, which rooms share walls, opening positions and handedness where known. Verify a second dimension independently when available.
 2. Test orbit, zoom, Space-drag pan and cutaway. Walk from an entry point through a real doorway, and try crossing its adjacent wall. For furniture-fit questions, check the space a moving object uses, such as a chair pulled out or a cabinet door open.
-3. Give the user the preview or local launch path, the editable plan, and the small set of assumptions that matter for the next revision. Identify the edition or page of the drawing if the user supplied alternatives.
+3. Link the hosted viewer or the named HTML file first. Say how to open it in ordinary language. Include the drawing and model values for key measurements and flag estimates. Keep the editable trace in the project so the user can request changes in the same chat.

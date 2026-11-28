@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="850" viewBox="0 0 1080 850">
+<title>Courtyard studio — dimensioned ground-floor plan</title>
+<desc>Fictional two-room studio with an exterior entrance on the south, a door in the shared partition and two north-facing windows. All dimensions in millimetres.</desc>
+<style>
+text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#233d40}
+.title{font-size:31px;font-weight:700}.sub{font-size:15px}.dimension{font-size:17px;font-weight:600}
+.room{font-size:23px;font-weight:600;letter-spacing:1px}.small{font-size:14px}.note{font-size:15px}
+.wall{fill:#263e40}.thin{stroke:#536c6f;stroke-width:1.5;fill:none}.dim{stroke:#526669;stroke-width:1;fill:none}
+.window{stroke:#286a88;stroke-width:2;fill:#e9f7ff}.door{stroke:#986523;stroke-width:2;fill:none}
+</style>
+<defs>
+ <marker id="tick" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 8L8 2" stroke="#526669" stroke-width="1.5"/></marker>
+</defs>
+<rect width="1080" height="850" fill="#fff"/>
+<text x="70" y="57" class="title">Courtyard studio</text>
+<text x="71" y="84" class="sub">Ground floor · dimensioned concept drawing · millimetres</text>
+<path d="M180 159V110 M860 159V110 M169 170H121 M169 650H121" class="dim"/>
+<path d="M180 120H860" class="dim" marker-start="url(#tick)" marker-end="url(#tick)"/>
+<path d="M133 170V650" class="dim" marker-start="url(#tick)" marker-end="url(#tick)"/>
+<text x="520" y="114" text-anchor="middle" class="dimension">6800 overall</text>
+<text transform="translate(124,410) rotate(-90)" text-anchor="middle" class="dimension">4800 overall</text>
+<!-- Walls with interruptions for all actual openings -->
+<path class="wall" d="M180 170H300V188H198V632H324V650H180Z M450 170H671V188H450Z M791 170H860V650H414V632H842V188H791Z"/>
+<path class="wall" d="M578 188H590V440H578Z M578 522H590V632H578Z"/>
+<!-- Window jambs and glazing -->
+<g class="window"><path d="M300 173H450V185H300Z M671 173H791V185H671Z"/><path d="M300 179H450 M671 179H791 M375 173V185 M731 173V185"/></g>
+<text x="375" y="156" text-anchor="middle" class="small">W1 · 1500</text><text x="731" y="156" text-anchor="middle" class="small">W2 · 1200</text>
+<!-- Door leaves and swing arcs -->
+<path class="door" d="M324 632V542 M324 542A90 90 0 0 1 414 632 M590 522H672 M672 522A82 82 0 0 0 590 440"/>
+<text x="428" y="608" class="small">D1 · 900</text><text x="684" y="499" class="small">D2 · 820</text>
+<text x="384" y="358" text-anchor="middle" class="room">STUDIO</text><text x="716" y="358" text-anchor="middle" class="room">WORKROOM</text>
+<path d="M198 422H578" class="dim" marker-start="url(#tick)" marker-end="url(#tick)"/>
+<path d="M590 422H842" class="dim" marker-start="url(#tick)" marker-end="url(#tick)"/>
+<text x="388" y="414" text-anchor="middle" class="dimension">3800 clear</text><text x="716" y="414" text-anchor="middle" class="dimension">2520 clear</text>
+<path d="M868 188H914 M868 632H914" class="dim"/>
+<path d="M903 188V632" class="dim" marker-start="url(#tick)" marker-end="url(#tick)"/>
+<text transform="translate(896,410) rotate(-90)" text-anchor="middle" class="dimension">4440 clear</text>
+<path d="M971 226V159 M960 179L971 159L982 179" class="thin"/><text x="971" y="147" text-anchor="middle" class="dimension">N</text>
+<text x="70" y="708" class="note">Exterior walls 180 thick. Shared partition 120 thick. Clear ceiling height 2700.</text>
+<text x="70" y="738" class="note">Window sills 900 above floor. Door and window heads 2100 above floor.</text>
+<text x="70" y="778" class="small">Distance reference</text>
+<rect x="70" y="792" width="100" height="8" fill="#263e40"/><rect x="170" y="792" width="100" height="8" fill="#fff" stroke="#263e40"/>
+<text x="70" y="825" text-anchor="middle" class="small">0</text><text x="170" y="825" text-anchor="middle" class="small">1 m</text><text x="270" y="825" text-anchor="middle" class="small">2 m</text>
+<text x="860" y="808" text-anchor="end" class="small">Fictional plan for demonstration</text>
+</svg>

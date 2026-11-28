@@ -1,0 +1,41 @@
+:root { color-scheme:light; font-family:Inter,Arial,sans-serif; color:#253a32; background:#f6f5ef; --green:#23493b; --line:#d6dcd2; }
+* { box-sizing:border-box; }
+body { margin:0; display:flex; flex-direction:column; height:100vh; height:100dvh; }
+header { display:flex; gap:20px; align-items:center; justify-content:space-between; min-height:64px; background:#fffefa; padding:10px clamp(14px,3vw,40px); border-bottom:1px solid var(--line); z-index:2; }
+h1 { font-size:clamp(17px,2.2vw,25px); margin:0; letter-spacing:-.04em; line-height:1.1; overflow-wrap:anywhere; }
+button, select, summary, .control { font:inherit; color:inherit; }
+button, select, summary { cursor:pointer; }
+button { border:0; background:none; }
+button:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible { outline:3px solid #539074; outline-offset:2px; }
+.plan-info { display:flex; align-items:center; gap:16px; font-size:14px; }
+#scale, summary { white-space:nowrap; }
+#scale { color:#59645c; }
+#plan-notes { position:relative; }
+summary { font-weight:600; }
+#notes-list { position:absolute; right:0; top:100%; width:min(320px,86vw); padding:16px 20px 16px 34px; line-height:1.5; box-shadow:0 6px 28px #19352825; background:#fffefa; border:1px solid var(--line); border-radius:10px; max-height:65dvh; overflow:auto; }
+#notes-list li + li { margin-top:.5rem; }
+main { position:relative; min-height:0; flex:1; isolation:isolate; }
+canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
+canvas:active { cursor:grabbing; } canvas:focus { outline:none; }
+#status { position:absolute; top:45%; left:50%; transform:translate(-50%,-50%); margin:0; width:max-content; max-width:87%; padding:14px 18px; border-radius:8px; background:#fffefa; border:1px solid var(--line); line-height:1.5; }
+.top-tools { position:absolute; top:16px; left:clamp(12px,2.4vw,32px); right:65px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; pointer-events:none; }
+.control, .mode-buttons, .zoom, .walk-pad button { background:#fffefaf5; border:1px solid var(--line); box-shadow:0 3px 14px #1e352314; }
+.control { pointer-events:auto; display:flex; align-items:center; gap:5px; border-radius:8px; min-height:36px; padding:0 10px; font-size:14px; }
+input { accent-color:var(--green); } select { max-width:160px; min-height:34px; border:0; background:transparent; }
+.zoom { position:absolute; top:16px; right:clamp(12px,2.4vw,32px); display:grid; border-radius:10px; overflow:hidden; }
+.zoom button { width:39px; height:39px; display:grid; place-items:center; font-size:22px; }
+.zoom button + button { border-top:1px solid var(--line); } .zoom svg { width:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; }
+button:hover { background:#edf1e9; } button:disabled,select:disabled { opacity:.45; cursor:default; }
+.bottom-tools { position:absolute; bottom:max(10px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:grid; justify-items:center; gap:7px; width:max-content; max-width:95%; pointer-events:none; }
+.mode-buttons { display:flex; gap:4px; padding:4px; border-radius:13px; pointer-events:auto; }
+.mode-buttons button { padding:9px 16px; font-size:14px; font-weight:600; border-radius:9px; }
+.mode-buttons button[aria-pressed=true] { background:var(--green); color:#fff; }
+#hint { margin:0; text-align:center; padding:3px 7px; font-size:12px; line-height:1.4; background:#faf9f3e8; color:#3e5044; border-radius:5px; }
+.walk-pad { display:none; position:absolute; left:12px; bottom:90px; grid-template-columns:repeat(3,38px); gap:3px; }
+.walk-pad button { width:38px; height:38px; border-radius:8px; touch-action:none; user-select:none; }
+.walk-pad [data-move=forward] { grid-column:2; } .walk-pad [data-move=left] { grid-column:1; }
+[data-mode=walk] label:has(#cutaway) { display:none; }
+.sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+[hidden] { display:none !important; }
+@media (pointer:coarse) { [data-mode=walk] .walk-pad { display:grid; } }
+@media (max-width:560px) { header { min-height:54px; gap:10px; } .plan-info { font-size:12px; gap:5px; align-items:flex-end; flex-direction:column; } .top-tools { top:12px; gap:5px; } .control { font-size:12px; padding:0 7px; } select { max-width:125px; } .zoom { top:12px; } }

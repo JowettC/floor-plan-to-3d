@@ -1,0 +1,31 @@
+{
+  "title": "Courtyard studio",
+  "units": "m",
+  "scale": "measured",
+  "ceilingHeight": 2.7,
+  "notes": [
+    "Based on the Courtyard studio ground-floor concept drawing. Origin is the northwest outside corner. X increases east and Z south.",
+    "The 6.80 m exterior width calibrates the drawing at 0.01 m per SVG unit. The 4.80 m depth independently confirms it. Room clear widths are 3.80 m and 2.52 m.",
+    "D1 is hinged at the west jamb and swings north into the studio. D2 is hinged at the south jamb and swings east into the workroom. The viewer shows openings with the doors open.",
+    "Ceiling height is 2.70 m. All opening heads are at 2.10 m, and both north-facing window sills are at 0.90 m. Floor colors are illustrative."
+  ],
+  "rooms": [
+    {"name":"Studio","outline":[[0.09,0.09],[4.04,0.09],[4.04,4.71],[0.09,4.71]],"color":"#d7c8af"},
+    {"name":"Workroom","outline":[[4.04,0.09],[6.71,0.09],[6.71,4.71],[4.04,4.71]],"color":"#bdcfc6"}
+  ],
+  "walls": [
+    {"a":[0,0.09],"b":[6.8,0.09],"thickness":0.18,"openings":[
+      {"type":"window","offset":1.2,"width":1.5,"sill":0.9,"height":1.2},
+      {"type":"window","offset":4.91,"width":1.2,"sill":0.9,"height":1.2}
+    ]},
+    {"a":[0,4.71],"b":[6.8,4.71],"thickness":0.18,"openings":[
+      {"type":"door","offset":1.44,"width":0.90,"height":2.1}
+    ]},
+    {"a":[0.09,0.18],"b":[0.09,4.62],"thickness":0.18},
+    {"a":[6.71,0.18],"b":[6.71,4.62],"thickness":0.18},
+    {"a":[4.04,0.18],"b":[4.04,4.62],"thickness":0.12,"openings":[
+      {"type":"door","offset":2.52,"width":0.82,"height":2.1}
+    ]}
+  ],
+  "start":{"position":[1.89,4.10],"yaw":0}
+}

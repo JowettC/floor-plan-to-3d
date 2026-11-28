@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ef">
+<title>3D floor plan</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1 id="plan-title">3D floor plan</h1>
+  <div class="plan-info"><span id="scale"></span>
+    <details id="plan-notes" hidden><summary>Plan notes</summary><ul id="notes-list"></ul></details>
+  </div>
+</header>
+<main id="stage" data-mode="orbit" aria-label="Interactive floor plan">
+  <canvas id="scene" tabindex="0" aria-label="3D model. Drag to orbit, hold Space and drag to pan."></canvas>
+  <p id="status" role="status">Opening model…</p>
+  <div class="top-tools" id="top-tools" hidden>
+    <label class="control"><input type="checkbox" id="cutaway" title="Lower walls and mark window spans on the cut surface" checked> Cutaway walls</label>
+    <label class="control room-control"><span class="sr">Walk to room</span><select id="room"><option value="">Walk to room…</option></select></label>
+  </div>
+  <div class="zoom" id="zoom-tools" aria-label="Camera controls" hidden>
+    <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+    <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+    <button id="reset" type="button" aria-label="Fit plan" title="Fit plan">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></svg>
+    </button>
+  </div>
+  <div class="walk-pad" aria-label="Walk">
+    <button type="button" data-move="forward" aria-label="Walk forward">↑</button><button type="button" data-move="left" aria-label="Step left">←</button>
+    <button type="button" data-move="back" aria-label="Walk backward">↓</button><button type="button" data-move="right" aria-label="Step right">→</button>
+  </div>
+  <div class="bottom-tools" id="view-tools" hidden>
+    <div class="mode-buttons" role="group" aria-label="Camera view">
+      <button type="button" id="orbit" aria-pressed="true">Orbit</button>
+      <button type="button" id="walk" aria-pressed="false">Walkthrough</button>
+    </div>
+    <p id="hint"></p>
+  </div>
+</main>
+<script>
+if (location.protocol === 'file:') {
+  document.getElementById('status').textContent = 'Serve this folder over local HTTP to open the model. For example, run python3 -m http.server 8000 --bind 127.0.0.1 here and visit http://localhost:8000.';
+}
+</script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

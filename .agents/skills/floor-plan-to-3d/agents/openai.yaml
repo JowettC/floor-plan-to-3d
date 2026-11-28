@@ -1,0 +1,4 @@
+interface:
+  display_name: "Floor Plan to 3D"
+  short_description: "Turn a supplied floor plan into a walkable 3D model"
+  default_prompt: "Use $floor-plan-to-3d to build a walkable model from my attached floor plan and label any estimated dimensions."

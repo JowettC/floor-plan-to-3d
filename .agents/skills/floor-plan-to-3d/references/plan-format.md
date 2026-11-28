@@ -18,7 +18,7 @@ Write UTF-8 JSON. Use metres for lengths and degrees for rotations. The floor li
 
 Each room has a `name`, an `outline` of `[x,z]` corners in boundary order, and an optional `color` such as `"#cfbea6"`. A concave outline works. For a floor with a hole, such as an open lightwell, use several adjoining simple polygons around it. Register opposite sides of a doorway against the same coordinate grid. Room outlines supply floors. Use wall segments to specify where partitions actually exist.
 
-Each wall has endpoints `a` and `b`, optional `thickness` (default 0.12 m), and optional `openings`. Trace endpoints along the wall centreline. Join segments at corners. For a curve, use a series of short straight segments consistent with the drawing.
+Each wall has endpoints `a` and `b`, optional `thickness` (default 0.12 m), and optional `openings`. Endpoints run along the wall centreline. The viewer draws square-ended segments. At a rectangular exterior corner, extend one wall to the outer face of the adjoining wall and end that adjoining wall against the inner face of the first. This fills the outside corner. Measure opening offsets from the resulting endpoint. For a curve, use a series of short straight segments consistent with the drawing.
 
 | Opening field | Meaning |
 | --- | --- |

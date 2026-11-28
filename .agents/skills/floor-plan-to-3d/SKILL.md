@@ -39,6 +39,6 @@ For a renovation pass, keep the traced shell as the baseline. Put proposed wall 
 
 ## Verify and hand over
 
-1. Compare a top view with the drawing. Check the perimeter and main dimensions, which rooms share walls, opening positions and handedness where known. Verify a second dimension independently when available.
+1. Compare a top view with the drawing. Follow the outside wall faces through the corners and recesses to catch gaps at joints. Check the main dimensions, which rooms share walls, opening positions and handedness where known. Verify a second dimension independently when available.
 2. Test orbit, zoom, Space-drag pan and cutaway. Walk from an entry point through a real doorway, and try crossing its adjacent wall. For furniture-fit questions, check the space a moving object uses, such as a chair pulled out or a cabinet door open.
 3. Give the user the preview or local launch path, the editable plan, and the small set of assumptions that matter for the next revision. Identify the edition or page of the drawing if the user supplied alternatives.

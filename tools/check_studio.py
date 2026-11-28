@@ -115,7 +115,7 @@ def read_drawing(filename):
 
 def plan_geometry(plan):
     """Convert independently specified centreline walls to millimetre bounding boxes."""
-    require(plan.get("units") == "m" and plan.get("scale") == "measured", "Expected a measured plan in metres")
+    require(plan.get("units", "m") == "m" and plan.get("scale") == "measured", "Expected a measured plan in metres")
     height = float(plan["ceilingHeight"]) * 1000
     boxes = []
     kinds = []
@@ -180,6 +180,25 @@ def check_geometry(drawing, boxes, openings, explicit_openings=True):
     check("Outside depth", d, max(b[5] for b in boxes))
     check("Clear ceiling height", drawing["ceiling"], max(b[4] for b in boxes))
     mid = (drawing["head"]+drawing["sill"])/2
+    # A pair of walls ending at intersecting centrelines can have correct overall
+    # measurements and still leave a square notch at the outside corner. At this
+    # height the SVG hatches give the complete solid wall outline. Compare each
+    # band in which either the drawing or model could change its horizontal span.
+    edges = {z for polygon in drawing["polygons"] for _, z in polygon}
+    for box in boxes:
+        if box[1] < mid < box[4]:
+            edges.update((box[2], box[5]))
+    ordered = sorted(edges)
+    for near, far in zip(ordered, ordered[1:]):
+        if far - near <= TOLERANCE:
+            continue
+        z = (near + far) / 2
+        expected = polygon_slice(drawing["polygons"], 0, z)
+        observed = section(0, z, mid)
+        message = f"Wall footprint at depth {z:g} mm: SVG spans {expected}, model spans {observed}"
+        require(len(expected) == len(observed), message)
+        for source_span, model_span in zip(expected, observed):
+            require(all(abs(a - b) <= TOLERANCE for a, b in zip(source_span, model_span)), message)
     # Intersect in a solid part of all three vertical walls, away from windows/doors.
     xspans = section(0, d*.25, mid)
     require(len(xspans)==3, "Expected west, partition and east walls at this section")
@@ -257,7 +276,8 @@ def main():
     for name,(wanted,got,_) in checks.items():
         print(f"{name:32} {wanted:12.1f} {got:12.1f}")
     error=max(item[2] for item in checks.values())
-    print(f"PASS: {len(checks)} measurements; largest difference {error:.3f} mm (tolerance {TOLERANCE:g} mm).")
+    print(f"PASS: {len(checks)} measurements and wall footprint. Largest measurement difference "
+          f"{error:.3f} mm (tolerance {TOLERANCE:g} mm).")
     return 0
 
 

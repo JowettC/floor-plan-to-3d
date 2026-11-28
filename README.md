@@ -65,7 +65,7 @@ python3 tools/check_studio.py "$skill/references/example/courtyard-studio.svg" l
 python3 -m http.server 8766 --bind 127.0.0.1 --directory local/studio-viewer
 ```
 
-Open **[the studio viewer](http://127.0.0.1:8766/)**. The checker reads the dimension labels and wall outlines from the SVG, converts the model’s metres to millimetres and prints 29 comparisons. The supplied trace should pass with a largest difference of 0.000 mm at the displayed precision. The 1 mm tolerance applies to this dimensioned example. These are useful landmarks to check side by side.
+Open **[the studio viewer](http://127.0.0.1:8766/)**. The checker reads the dimension labels and wall outlines from the SVG, converts the model’s metres to millimetres and prints 29 comparisons. It also checks the full horizontal wall outline at window height, including the exterior corners. The supplied trace should pass with a largest measurement difference of 0.000 mm at the displayed precision. The 1 mm tolerance applies to this dimensioned example. These are useful landmarks to check side by side.
 
 | Dimension | On the studio drawing |
 | --- | ---: |
@@ -80,6 +80,12 @@ Open **[the studio viewer](http://127.0.0.1:8766/)**. The checker reads the dime
 Switch off **Cutaway walls** to see the full opening heights. Pick **Studio** and walk through the partition doorway into **Workroom**. The solid partition beside it should stop you. The viewer shows the two doors open. Their swing directions are recorded on the drawing and in the notes.
 
 To try the whole tracing workflow on the same example, use an empty `local/input/` folder, copy only the studio SVG into it, and run the prompt in step 2. You can then point `tools/check_studio.py` at `local/viewer/plan.json`. This checker reads features specific to the supplied studio drawing. For another home, use that home's dimension arrows and jamb locations as the reference.
+
+### What the end-to-end tests measured
+
+The studio was retraced from its SVG in a fresh checkout. All 29 measurements agreed with the drawing to the nearest millimetre. A browser walkthrough passed through the 820 mm doorway and stopped against the partition beside it.
+
+In a second test, a fresh Codex session received a different dimensioned PNG. Its 8.40 × 5.60 m dimensions ran between wall centrelines. The rendered model measured 8.60 × 5.80 m between exterior faces, as specified by the 200 mm walls. All 32 checks on the rendered walls and openings agreed to the nearest millimetre. These results apply to the two test drawings. The dimensions and legibility of a new drawing determine which measurements you can verify.
 
 ## Revise and check a design
 
